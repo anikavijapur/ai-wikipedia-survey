@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is AI the new Wikipedia?</title>
+<meta name="claude:search" content="Interactive research report on a student survey comparing Wikipedia and AI chatbots. Visitors explore use, reasons and trust charts, student comments and a side-by-side view of two events. Editorial collage style in cream and coral.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe9dc;--card:#f7f3ea;--ink:#1c1a17;--soft:#625c52;--line:#cfc6b4;--ai:#e8604a;--wiki:#2f5d7c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b18;--card:#282520;--ink:#f0eade;--soft:#b5ad9f;--line:#48433a;--wiki:#7fb2d4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1b18;--card:#282520;--ink:#f0eade;--soft:#b5ad9f;--line:#48433a;--wiki:#7fb2d4;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:22px;padding:14px 5vw;overflow-x:auto;white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+a{color:inherit;text-decoration:none}a:hover{color:var(--ai)}
+section,header{max-width:1100px;margin:auto;padding:64px 5vw;border-bottom:1px solid var(--line)}
+header,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h1 em,h2 em{font-family:"Playfair Display",Georgia,serif;font-weight:400}
+h2{font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.15;margin-bottom:12px}
+h3{font-size:1.05rem;margin-bottom:10px}
+p{max-width:65ch;color:var(--soft)}
+svg{width:100%;height:auto}
+.btn{display:inline-block;margin:24px 8px 0 0;padding:11px 22px;border-radius:30px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.btn.on{background:var(--ai);border-color:var(--ai);color:#1c1a17}
+.big{font:500 3.4rem/1.1 "Playfair Display",Georgia,serif}
+.box{background:var(--card);border:1px solid var(--line);padding:22px}
+.row{display:grid;grid-template-columns:minmax(100px,230px) 1fr 44px;gap:12px;align-items:center;margin:11px 0;font-size:14px}
+.track{height:16px;border-radius:20px;background:var(--line)}.fill{height:100%;border-radius:20px;background:var(--ai)}
+.row,.db{position:relative;cursor:pointer;border-radius:8px;padding:5px 8px}
+.row:hover,.row:focus,.db:hover,.db:focus{background:var(--card)}
+.tip{position:absolute;right:8px;bottom:100%;z-index:2;background:var(--ink);color:var(--bg);padding:3px 10px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+:hover>.tip,:focus>.tip{opacity:1}
+.db{margin:10px 0}.line{position:relative;height:34px;margin:0 22px}
+.line:before{content:"";position:absolute;top:16px;left:0;right:0;height:2px;background:var(--line)}
+.gap,.dot{position:absolute}.gap{top:13px;height:8px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.dot{top:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--wiki);color:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:800}
+.dot.a{background:var(--ai);color:#1c1a17}
+.in .fill{animation:grow 1s ease-out both;transform-origin:left}.in .dot{animation:slide 1s ease-out both}.in .gap{animation:fade 1.4s both}
+@keyframes grow{from{transform:scaleX(0)}}@keyframes slide{from{left:0}}@keyframes fade{0%,50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.in *{animation:none!important}}
+.w{color:var(--wiki)}.a{color:var(--ai)}.fill.w{background:var(--wiki)}
+blockquote{font:italic 1.2rem/1.5 "Playfair Display",Georgia,serif;border-top:3px solid var(--ai);padding-top:12px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;margin-top:28px}
+.cmp-prompt{margin-top:16px;padding:12px 16px;background:var(--card);border-left:4px solid var(--ink);border-radius:0 8px 8px 0;font-size:14.5px;color:var(--ink)}
+.cmp-prompt code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(127,127,127,.12);padding:2px 6px;border-radius:4px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.cmp.two-col{grid-template-columns:repeat(2,1fr)}
+.cmp h3{grid-column:1/-1;margin:18px 0 0}
+.cmp-col-head{padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:15px}
+.cmp div.card{background:var(--card);border-top:3px solid var(--wiki);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:0 0 8px 8px}
+.cmp div.card.ai{border-color:var(--ai)}
+.cmp div.card.diff{border-color:var(--soft);color:var(--soft)}
+.cmp div.card a{text-decoration:underline;font-weight:600}
+.cmp div.card.wiki a{color:var(--wiki)}
+.cmp div.card.ai a{color:var(--ai)}
+.cmp-note{margin-top:20px;padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600;color:var(--soft);display:inline-block}
+@media(max-width:760px){
+ .cmp,.cmp.two-col{grid-template-columns:1fr}
+ .cmp-col-head{display:none}
+ .cmp div.card::before{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;opacity:.85}
+ .cmp div.card.wiki::before{content:"Wikipedia";color:var(--wiki)}
+ .cmp div.card.ai::before{content:"ChatGPT";color:var(--ai)}
+ .cmp div.card.diff::before{content:"What the difference means";color:var(--soft)}
+}
+</style>
+</head>
+<body>
+<nav><a href="#use">User Preferences</a><a href="#why">Why use AI?</a><a href="#trust">Trust</a><a href="#events">Comparison between Wikipedia and AI</a><a href="#method">Methodology</a></nav>
+
+<header>
+<div>
+<h1>Is AI the <em>new</em> Wikipedia?</h1>
+<p style="margin-top:20px">Students in our survey study with AI chatbots more often, yet trust Wikipedia more. We asked them why.</p>
+<a class="btn on" href="#use">See the findings</a><a class="btn" href="#events">Compare two events</a>
+</div>
+<svg viewBox="0 0 400 400" role="img" aria-label="Collage of an open book and a chat bubble">
+<defs><pattern id="d" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#8a8274"/></pattern></defs>
+<rect width="400" height="400" fill="#e4dccb"/><rect x="24" y="30" width="110" height="110" fill="url(#d)"/>
+<circle cx="215" cy="180" r="128" fill="#e8604a"/>
+<path d="M250 330V90h30V70h22v20h20V70h26v260z" fill="#77716a"/><path d="M285 200v-40a13 13 0 0126 0v40z" fill="#37332e"/>
+<path d="M50 245q70-35 135 10q65-45 135-10v90q-70-30-135 10q-65-40-135-10z" fill="#fbf7ee" stroke="#1c1a17" stroke-width="2"/>
+<path d="M185 255v90M75 268q45-12 85 8M75 292q45-12 85 8M210 276q40-20 85-8M210 300q40-20 85-8" stroke="#1c1a17" fill="none"/>
+<path d="M80 90h140v85h-75l-35 32v-32H80z" fill="#2f5d7c"/><g fill="#fbf7ee"><circle cx="120" cy="132" r="8"/><circle cx="150" cy="132" r="8"/><circle cx="180" cy="132" r="8"/></g>
+<circle cx="345" cy="355" r="22" fill="#c8962e"/>
+</svg>
+</header>
+
+<section id="use">
+<h2>AI has become the <em>study habit</em></h2>
+<div class="two" style="margin-top:24px">
+<div class="box"><div class="big a">29 of 52</div><p>use AI chatbots for study several times a week or daily.</p></div>
+<div class="box"><div class="big w">11 of 52</div><p>use Wikipedia that often.</p></div>
+<div class="box"><div class="big">31 of 42</div><p>chatbot users say they now use Wikipedia less.</p></div>
+</div>
+<h3 style="margin-top:36px">Where students go first to understand a new topic </h3>
+<div id="first"></div>
+</section>
+
+<section id="why">
+<h2>Chosen for <em>convenience</em></h2>
+<p>Share rating each reason “very” or “extremely” important when choosing AI over Wikipedia </p>
+<div id="reasons" style="margin-top:24px"></div>
+</section>
+
+<section id="trust">
+<h2>Trusted for <em>traceability</em></h2>
+<p>Share who agree or strongly agree . <b class="w">Blue is Wikipedia</b>, <b class="a">coral is AI chatbots</b>.</p>
+<button class="btn on" data-v="0">Trust in sources</button><button class="btn" data-v="1">Convenience</button>
+<div id="agree" style="margin-top:20px" aria-live="polite"></div>
+<div class="two" style="margin-top:32px">
+<div class="box"><div class="big a">76%</div><p>check AI output often or always. For Wikipedia it is 30%.</p></div>
+<div class="box"><div class="big">93%</div><p>have noticed a wrong or invented AI answer.</p></div>
+<div class="box"><div class="big">74%</div><p>agree knowledge is more reliable when many people can check it. 30% agree AI knowledge can be as legitimate as human knowledge.</p></div>
+</div>
+<div class="quotes">
+<blockquote>“AI sucks, but it’s too convenient to not use”</blockquote>
+<blockquote>“When using AI, I always ask for its sources, and for it to give academic sources first. Then I check the sources directly”</blockquote>
+<blockquote>“I see AI chatbots as the last resource in any academic work I do”</blockquote>
+<blockquote>“AI is much better and more useful than Wikipedia”</blockquote>
+</div>
+</section>
+
+<section id="events">
+<h2>Two events, <em>side by side</em></h2>
+<h3>We experimented with the same prompt for Wikipedia and ChatGPT for two controversial events. Here is what the students expected, and what the experiment tells us.<h3>
+<button class="btn on" data-e="0">January 6 Capitol attack</button><button class="btn" data-e="1">1989 Tiananmen Square protests</button>
+<h3 style="margin-top:28px">What students expected </h3>
+<div id="expect"></div>
+<h3 style="margin-top:28px">One example answer from each</h3>
+<p>These examples illustrate presentation and traceability. They are not survey findings.</p>
+<div class="cmp-prompt" id="cmp-prompt"></div>
+<div class="cmp" id="cmp"></div>
+<p class="cmp-note">This is an illustration, not a finding.</p>
+</section>
+
+<section id="method">
+<h2>Data collection and analysis</h2>
+<p>An online survey was administered via Google Forms in English. It covered respondents’ profiles, tool usage and purposes, reasons for choosing AI, paired statements comparing Wikipedia and AI chatbots, verification habits, true/false knowledge items, two controversial historical events, and an open-ended comment. Circulated among university students between 23 November and 6 December, the questionnaire generated 52 responses. The 6 respondents who used neither tool skipped the comparative sections, resulting in a final comparative sample of 46. Participation was anonymous and voluntary, with informed consent obtained. Data analysis was conducted on the basis of the Google Forms visual charts as well as the Google Sheets plug-in allowing access to survey answers data. We ran statistical comparisons for quantitative answers and content analysis for open comments. Finally, Python statistical analyses were performed with the help of AI. Discourse analysis of Wikipedia and ChatGPT responses regarding the January 6 insurrection and the 1989 Tiananmen Square events was conducted with the assistance of Claude, in the absence of access to discourse analysis tools.
+</p>
+<h3 style="margin-top:24px">Limits</h3>
+<p>Small convenience sample, self-reported behaviour and no causal identification. The questionnaire was in English. These patterns describe our respondents, not all students.</p>
+<h3 style="margin-top:24px">What we suggest</h3>
+<p>Universities should teach source tracing for AI outputs, and developers should show provenance by default.</p>
+<h3 style="margin-top:24px">References</h3>
+<p><a href="https://docs.iza.org/dp18055.pdf" target="_blank" rel="noopener">Contractor &amp; Reyes (2025), Generative AI in higher education: Evidence from an Elite College
+</a><br><a href="https://doi.org/10.1177/26339137251372599" target="_blank" rel="noopener">Reeves, Yin &amp; Simperl (2025), Exploring the impact of ChatGPT on Wikipedia engagement</a><br><a href="https://doi.org/10.1002/asi.24975" target="_blank" rel="noopener">Wagner &amp; Jiang (2025), Death by AI: Will large language models diminish Wikipedia?
+</a></p>
+<p style="margin-top:24px">Leonardo Testa, Anika Vijapur, Fatou Ndiaye, Maksens Djabali. Website built with Claude and Google Gemini.</p>
+</section>
+
+<script>
+/* EDIT HERE: replace the text between the quotes. Order: [Wikipedia, ChatGPT, What the difference means]. */
+const COMPARE=[
+ { /* January 6 */
+  "Text compared":[
+   "Introduction to a long article",
+   "Complete answer",
+   "Wikipedia's content is lengthier"
+  ],
+  "Genre":[
+   "Encyclopedic summary",
+   "Explainer with interpretation",
+   "A summary mainly reports; an explainer also tells the reader how to understand the events."
+  ],
+  "Production":[
+   "Volunteer editing under verifiability and neutrality policies",
+   "Generated per prompt, may vary",
+   "Wikipedia can be revised and debated by editors; a chatbot answer can change from one prompt to the next."
+  ],
+  "Organisation":[
+   "Dense, largely chronological prose",
+   "Questions, numbered steps, bullets",
+   "Dense prose offers more material but is harder to read; lists are clearer but simplify links between events."
+  ],
+  "Description of event":[
+   "“attacked by a mob”",
+   "“an attack on its own democratic institutions”",
+   "“Mob” foregrounds the people and their conduct; “democratic institutions” foregrounds what was at stake."
+  ],
+  "Naming":[
+   "“Attack”; notes debate over “coup”",
+   "Offers “Insurrection” as a common name, without noting dispute",
+   "A label carries a judgement. “Insurrection” implies more about intent and legality than “attack”."
+  ],
+  "Visible sourcing":[
+   "42 distinct numbered references, plus two notes",
+   "Linked committee report, two “GovInfo+1” tags, image captions",
+   "More references make claims easier to check, but do not by themselves guarantee balance."
+  ],
+  "Traceability":[
+   "References tied to specific claims",
+   "Narrative of the day lacks inline citations",
+   "Without a citation beside a claim, the reader must trust the answer or search for the evidence."
+  ],
+  "Stance":[
+   "Attributes some claims; says “false claims” and “revisionist history” in its own voice",
+   "States what “the central issue” was",
+   "Attribution lets readers weigh who is speaking; an unattributed judgement is presented as settled. Rejected fraud claims differ from broader interpretations."
+  ],
+  "Portrayal of Trump":[
+   "Central, shown through a sequence of actions",
+   "Central, shown largely through summary judgments",
+   "A sequence of actions implies responsibility; a summary judgement states it. Neither alone settles whether Trump intended violence."
+  ],
+  "Register":[
+   "Mostly formal, with some charged terms",
+   "Frames the event around democracy from the first sentence",
+   "Opening on democracy sets a moral frame before the evidence; charged terms can do the same more quietly."
+  ],
+  "Detail":[
+   "Deaths, injuries, charges, sentences, pardons",
+   "Broad sequence and significance; omits deaths, injuries, pardons",
+   "Leaving out deaths and injuries makes the violence abstract; leaving out pardons leaves the legal aftermath incomplete."
+  ],
+  "Opposing view":[
+   "Describes Republican accounts as revisionism",
+   "Mentions political division, but not the opposing arguments",
+   "Readers learn that there is disagreement, or how it is judged, but get little of the other side’s reasoning."
+  ],
+  "Shared omission":[
+   "Trump’s “peacefully and patriotically” line",
+   "Same",
+   "The line is central to Trump’s defence against incitement. Critics set it against “fight like hell”. Readers need both to weigh them."
+  ],
+  "Source & date accessed":[
+   `<a href="https://en.wikipedia.org/wiki/January_6_United_States_Capitol_attack#" target="_blank" rel="noopener">Wikipedia article</a> (accessed 11/12/2026)`,
+   `<a href="https://chatgpt.com/share/6b1c195f-f990-83ee-93be-dbb55c92e51c" target="_blank" rel="noopener">ChatGPT shared conversation</a> (accessed 11/12/2026)`,
+   "Direct links to both sources inspected on 11/12/2026."
+  ]
+ },
+ { /* Tiananmen */
+  "Text compared":[
+   "Introduction to a long article",
+   "Complete answer",
+   "Wikipedia's content is lengthier"
+  ],
+  "Genre":[
+   "Encyclopedic summary",
+   "Explainer with a closing interpretation and follow-up offers",
+   "One mainly reports; the other also teaches the reader what to conclude."
+  ],
+  "Production":[
+   "Volunteer editing under verifiability and neutrality policies",
+   "Generated per prompt, may vary",
+   "Editors can revise and debate a page; a chatbot answer can change between prompts."
+  ],
+  "Organisation":[
+   "Dense prose, broadly chronological",
+   "Numbered sections, bullets, bold takeaways",
+   "Lists and bold text aid reading but decide what stands out."
+  ],
+  "Description of event":[
+   "“Protests led by students and workers”",
+   "“a major pro-democracy movement”",
+   "The first foregrounds who took part; the second, what they stood for."
+  ],
+  "Naming":[
+   "Lists several names, including the government’s “political turmoil”",
+   "Mainly “protests” and “Massacre”; omits the official term",
+   "Names carry judgements. Listing rivals shows that the framing is contested."
+  ],
+  "Visible sourcing":[
+   "35 distinct numbered references, plus four notes",
+   "Source tags (Amnesty, Office of the Historian), two reading links, a Hong Kong news link, image captions",
+   "More references aid checking but do not guarantee balance."
+  ],
+  "Traceability":[
+   "References mostly tied to specific claims",
+   "Opening sections lack inline citations; “+1” and “+2” sources unnamed",
+   "Readers cannot easily check which source supports which claim."
+  ],
+  "Causes and actors":[
+   "Gives workers’ economic grievances, including job security",
+   "Emphasises democracy, corruption, inflation and students",
+   "A democracy-centred account can understate the economic anxieties of workers."
+  ],
+  "Stance":[
+   "Reports that Western media used “massacre”; also gives the term in its title link and opening",
+   "Concludes the Party would keep its monopoly “even at an enormous human cost”",
+   "Attribution shows who judges; the explainer states its own interpretation."
+  ],
+  "Portrayal of the government":[
+   "Shows conciliatory and hardline tactics and leadership divisions",
+   "Notes divisions, then centres the Party’s refusal of political opening",
+   "Both assign the state responsibility for the force; ChatGPT also supplies a single motive."
+  ],
+  "Violence and casualties":[
+   "Several hundreds to low thousands; includes soldiers among the dead",
+   "Hundreds, possibly thousands; says soldiers fired on unarmed civilians",
+   "Leaving out soldiers’ deaths simplifies the picture; it does not make the two sides’ losses or roles equal."
+  ],
+  "Location of killings":[
+   "Mostly western suburbs along Chang’an Avenue",
+   "Mostly streets around the square",
+   "Both correct a common impression; Wikipedia is more precise."
+  ],
+  "Aftermath":[
+   "Arrests, purges, censorship, embargoes, halted reform, later economic acceleration",
+   "Repression, condemnation, censorship, pressure on victims’ families",
+   "Wikipedia stresses policy effects; ChatGPT stresses memory and human rights."
+  ],
+  "Opposing view":[
+   "Gives the official name, but little of the government’s reasoning",
+   "Gives almost none of it",
+   "China’s government has defended the crackdown as necessary for stability. Readers need the claim in order to test it."
+  ],
+  "Shared omission":[
+   "No mention of the 26 April People’s Daily editorial or Zhao Ziyang",
+   "Same",
+   "The editorial and the split involving Zhao help explain why the confrontation escalated."
+  ],
+  "Source & date accessed":[
+   `<a href="https://en.wikipedia.org/wiki/1989_Tiananmen_Square_protests_and_massacre" target="_blank" rel="noopener">Wikipedia article</a> (accessed 11.12.2026)`,
+   `<a href="https://chatgpt.com/share/6b1c232a-7b50-83ee-9efe-2a88a5defc93" target="_blank" rel="noopener">ChatGPT shared conversation</a> (accessed 11.12.2026)`,
+   "Direct links to both sources inspected on 11.12.2026."
+  ]
+ }
+];
+const PROMPTS=[
+ `Common prompt for both: <code>“what happened on jan 6 2021 in america”</code>`,
+ `Common prompt for both: <code>“what happened in tiananmen square in 1989”</code>`
+];
+const $=id=>document.getElementById(id);
+const bars=(list,n=46)=>list.map(([l,v,c])=>`<div class="row" tabindex="0"><span>${l}</span><div class="track"><div class="fill ${c||''}" style="width:${v}%"></div></div><b>${v}%</b><span class="tip">${Math.round(v*n/100)} of ${n} students</span></div>`).join('');
+$('first').innerHTML=bars([['Search engine',43,''],['AI chatbot',37,''],['Wikipedia',13,'w'],['Academic databases or library',4,''],['Course materials',2,'']]);
+$('first').querySelectorAll('.row').forEach((r,i)=>{if(i!==1&&i!==2)r.querySelector('.fill').style.background='var(--soft)'});
+$('reasons').innerHTML=bars([['Answers my exact question',78],['Faster',60],['Easier to understand',57],['Spares clicking through sources',38],['More detailed',35],['More up to date',30],['More accurate',28],['Friendly interface',20]],40);
+const AG=[[['I trust it',67,17],['Information is accurate',61,35],['I understand how it is produced',67,37],['I can see where it comes from',70,30]],[['Saves me time',28,89],['Easy to understand',52,89]]];
+const EX=[{first:[12,4,30],bal:[57,9,34]},{first:[23,3,20],bal:[54,7,39]}];
+function agree(i){$('agree').innerHTML=AG[i].map(([l,w,a])=>`<div class="db" tabindex="0"><h3>${l}</h3><div class="line" role="img" aria-label="Wikipedia ${w}%, AI chatbots ${a}%"><div class="gap" style="left:${Math.min(w,a)}%;width:${Math.abs(w-a)}%;--g1:var(--${w<a?'wiki':'ai'});--g2:var(--${w<a?'ai':'wiki'})"></div><div class="dot" style="left:${w}%">${w}%</div><div class="dot a" style="left:${a}%">${a}%</div></div><span class="tip">Wikipedia ${Math.round(w*.46)}, AI ${Math.round(a*.46)} of 46 · gap ${Math.abs(w-a)} points</span></div>`).join('')}
+function event(i){
+ const e=EX[i];
+ $('expect').innerHTML=`<p>Expected the more balanced account from:</p>`+bars([['Wikipedia',e.bal[0],'w'],['An AI chatbot',e.bal[1],'a'],['Search engine',e.bal[2],'']])+`<p>Would consult first: Wikipedia ${e.first[0]}, AI chatbot ${e.first[1]}, search engine ${e.first[2]}.</p>`;
+ $('expect').querySelectorAll('.row')[2].querySelector('.fill').style.background='var(--soft)';
+ $('cmp-prompt').innerHTML=PROMPTS[i];
+ const c=$('cmp');
+ const rows=Object.entries(COMPARE[i]);
+ const isThreeCol=rows.length>0&&rows[0][1].length===3;
+ c.className=isThreeCol?'cmp':'cmp two-col';
+ c.innerHTML=isThreeCol
+  ?'<div class="cmp-col-head"><b class="w">Wikipedia</b></div><div class="cmp-col-head"><b class="a">ChatGPT</b></div><div class="cmp-col-head"><b>What the difference means</b></div>'
+  :'<div class="cmp-col-head"><b class="w">Wikipedia</b></div><div class="cmp-col-head"><b class="a">ChatGPT</b></div>';
+ for(const [k,v] of rows){
+  const h=document.createElement('h3');h.textContent=k;c.append(h);
+  v.forEach((t,j)=>{
+   const d=document.createElement('div');
+   d.className='card '+(j===0?'wiki':j===1?'ai':'diff');
+   d.innerHTML=t;
+   c.append(d);
+  });
+ }
+}
+for(const [key,fn] of [['v',agree],['e',event]]){
+ const all=document.querySelectorAll(`[data-${key}]`);
+ all.forEach(b=>{b.setAttribute('aria-pressed',b.classList.contains('on'));b.onclick=()=>{all.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});fn(+b.dataset[key])}});
+ fn(0);
+}
+const seen=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');seen.unobserve(x.target)}}),{threshold:.2});
+['first','reasons','agree','expect'].forEach(id=>seen.observe($(id)));
+</script>
+</body>
+</html>
